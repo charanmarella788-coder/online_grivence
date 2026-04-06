@@ -1,0 +1,141 @@
+{% load static %}
+<html>
+<head>
+<title>Online Grievance System</title>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="{% static 'style.css' %}"/>
+ <script LANGUAGE="Javascript" >
+ function checkEmail(t3) {
+	if (/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(t3)){
+		return (true)
+	}
+	alert("Invalid E-mail Address! Please re-enter.")
+	return (false);
+}
+function validate(){
+	var x=document.forms["f1"]["t1"].value;
+	var y=document.forms["f1"]["t2"].value;
+	var contact=document.forms["f1"]["t3"].value;
+	var email=document.forms["f1"]["t4"].value;
+	var user=document.forms["f1"]["t5"].value;
+	var pass=document.forms["f1"]["t6"].value;
+	var desc=document.forms["f1"]["t7"].value;
+	
+	if(x == null || x==""){
+		window.alert("Department name must be enter");
+		document.f1.t1.focus();
+		return false;
+	}
+	if(y == null || y==""){
+		window.alert("Employee name must be enter");
+		document.f1.t2.focus();
+		return false;
+	}
+	if(contact==0){
+		alert("Please enter department contact no");
+		document.f1.t3.focus();
+		return false;
+	}
+	if(isNaN(contact)){
+		alert("Contact no  must be numeric");
+		document.f1.t3.focus();
+		return false;
+	}
+	if(contact.length != 10){
+		alert("Contact number must be 10 digits long");
+		document.f1.t3.focus();
+		return false;
+	}
+	if(email==0){
+		alert("Please enter employee contact no");
+		document.f1.t4.focus();
+		return false;
+	}
+	if(isNaN(email)){
+		alert("Employee Contact no  must be numeric");
+		document.f1.t4.focus();
+		return false;
+	}
+	if(email.length != 10){
+		alert("Employe Contact number must be 10 digits long");
+		document.f1.t4.focus();
+		return false;
+	}
+	if(user == null || user==""){
+		window.alert("Username must be enter");
+		document.f1.t5.focus();
+		return false;
+	}
+	if(pass == null || pass==""){
+		window.alert("Password must be enter");
+		document.f1.t6.focus();
+		return false;
+	}
+	if(desc == null || desc==""){
+		window.alert("Department description must be enter");
+		document.f1.t7.focus();
+		return false;
+	}
+	return true;
+}
+		
+	
+	</script>
+</head>
+<body>
+<div id="wrapper">
+	<div id="header">
+		<div id="logo">
+			<center><font size="4" color="yellow"><font size="4" color="black">Online Grievance System</font></center></font>
+		</div>
+		<div id="slogan">
+			
+		</div>
+	</div>
+	<div id="menu">
+		<ul><center>
+		<li><a href="{% url 'AddDepartment' %}"><font size="3" color="black">Add Department</font></a></font></li>
+		 <li><a href="{% url 'ViewDepartment' %}"><font size="3" color="black">View Departments</font></a></font></li>	   
+	  <li><a href="{% url 'ViewUserGrievance' %}"><font size="3" color="black">View User Grievance</font></a></font></li>	   
+	    <li><a href="{% url 'index' %}"><font size="3" color="black">Logout</font></a></font></li>		
+		</center></ul>
+<br class="clearfix" />
+				</div>
+			
+	<div id="splash">
+		<img class="pic" src="{% static 'images/investor.jpg' %}" width="870" height="230" alt="" />
+	</div>	
+			<center>
+<form name="f1" method="post" action={% url 'AddDepartmentAction' %} OnSubmit="return validate()">
+	{% csrf_token %}<br/>
+   <h3><b>Add New Department Screen</b></h3>
+   
+	<font size="" color="black"><center>{{ data }}</center></font>
+						
+						<table align="center" width="80" >
+			 <tr><td><font size="" color="black">Department&nbsp;Name</b></td><td><input type="text" name="t1" style="font-family: Comic Sans MS" size="50"/></td></tr>
+         
+		  
+		<tr><td><font size="" color="black">Employee&nbsp;Name</b></td><td><input type="text" name="t2" style="font-family: Comic Sans MS" size="25"/></td></tr>
+
+		<tr><td><font size="" color="black">Department&nbsp;Contact&nbsp;No</b></td><td><input type="text" name="t3" style="font-family: Comic Sans MS" size="15"/></td></tr>
+
+<tr><td><font size="" color="black">Employee&nbsp;Contact&nbsp;No</b></td><td><input type="text" name="t4" style="font-family: Comic Sans MS" size="15"/></td></tr>
+
+<tr><td><font size="" color="black">Username</b></td><td><input type="text" name="t5" style="font-family: Comic Sans MS" size="30"/></td></tr>
+
+<tr><td><font size="" color="black">Password</b></td><td><input type="password" name="t6" style="font-family: Comic Sans MS" size="30"/></td></tr>
+
+<tr><td><font size="" color="black">Department&nbsp;Description</b></td><td><input type="text" name="t7" style="font-family: Comic Sans MS" size="30"/></td></tr>
+		
+		 
+			<tr><td></td><td><input type="submit" value="Submit">
+			</td>
+			</table>
+			<br/><br/><br/><br/>
+				</div>	
+					
+				</div>
+				
+	</body>
+</html>
